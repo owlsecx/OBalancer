@@ -12,32 +12,168 @@ named here.
 - Tool binary: `OBalancer`
 - SHA-256: `5dc24b4b3ed4831b7dce90a87762526a6082848762d18fcb8276e2b7b9911bb2`
 - Bundled interpreter: CPython 3.11 (PSF License)
-- Generated: 2026-11-24
+- Generated: 2026-12-19
 - Machine-readable inventory: see `SBOM.cdx.json` in this repository
 
 ## Components
 
 | Component | Version | License |
 |---|---|---|
+| certifi | 2026.07.22 | MPL-2.0 |
+| charset-normalizer | 3.5.2 | MIT |
 | dnspython | 2.9.0 | ISC |
+| idna | 3.20 | BSD-3-Clause |
 | requests | 2.34.2 | Apache-2.0 |
 | urllib3 | 2.8.0 | MIT |
 | CPython | 3.11 | PSF-2.0 |
 | Python standard library | 3.11 | PSF-2.0 |
 
-Shared system libraries from Debian (for example `libssl`, `libz`, `libbz2`) are bundled unmodified by PyInstaller and are governed by their own licenses as shipped by the Debian project. The exact versions are listed in `SBOM.cdx.json`.
+Shared system libraries from Debian (for example `libssl.so.3`, `libz`, `libbz2`) are bundled unmodified by PyInstaller and are governed by their own licenses as shipped by the Debian project. Neither `libreadline` nor OpenSSL 1.1.1 is bundled.
 
 ---
 
 ## Full license texts
 
+### certifi 2026.07.22
+
+- Project: https://github.com/certifi/python-certifi
+- Declared license: MPL-2.0
+
+<details>
+<summary><code>LICENSE</code></summary>
+
+```text
+This package contains a modified version of ca-bundle.crt:
+
+ca-bundle.crt -- Bundle of CA Root Certificates
+
+Certificate data from Mozilla as of: Thu Nov  3 19:04:19 2011#
+This is a bundle of X.509 certificates of public Certificate Authorities
+(CA). These were automatically extracted from Mozilla's root certificates
+file (certdata.txt).  This file can be found in the mozilla source tree:
+https://hg.mozilla.org/mozilla-central/file/tip/security/nss/lib/ckfw/builtins/certdata.txt
+It contains the certificates in PEM format and therefore
+can be directly used with curl / libcurl / php_curl, or with
+an Apache+mod_ssl webserver for SSL client authentication.
+Just configure this file as the SSLCACertificateFile.#
+
+***** BEGIN LICENSE BLOCK *****
+This Source Code Form is subject to the terms of the Mozilla Public License,
+v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain
+one at http://mozilla.org/MPL/2.0/.
+
+***** END LICENSE BLOCK *****
+@(#) $RCSfile: certdata.txt,v $ $Revision: 1.80 $ $Date: 2011/11/03 15:11:58 $
+```
+
+</details>
+
+### charset-normalizer 3.5.2
+
+- Project: https://github.com/Ousret/charset_normalizer
+- Declared license: MIT
+
+<details>
+<summary><code>LICENSE</code></summary>
+
+```text
+MIT License
+
+Copyright (c) 2019 TAHRI Ahmed R.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
 ### dnspython 2.9.0
 
-- Author: Bob Halley
 - Project: https://www.dnspython.org
 - Declared license: ISC
 
-> License text not bundled in the wheel. See the project's own distribution for the authoritative text.
+<details>
+<summary><code>LICENSE</code></summary>
+
+```text
+Copyright (C) Dnspython Contributors, see LICENSE for text of ISC license
+
+Copyright (C) 2001-2017 Nominum, Inc.
+
+Permission to use, copy, modify, and distribute this software and its
+documentation for any purpose with or without fee is hereby granted,
+provided that the above copyright notice and this permission notice
+appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND NOMINUM DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL NOMINUM BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
+OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+</details>
+
+### idna 3.20
+
+- Project: https://github.com/kjd/idna
+- Declared license: BSD-3-Clause
+
+<details>
+<summary><code>LICENSE.md</code></summary>
+
+```text
+BSD 3-Clause License
+
+Copyright (c) 2013-2026, Kim Davies and contributors.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+</details>
 
 ### requests 2.34.2
 
@@ -226,19 +362,9 @@ Apache License
 
 </details>
 
-<details>
-<summary><code>NOTICE</code></summary>
-
-```text
-Requests
-Copyright 2019 Kenneth Reitz
-```
-
-</details>
-
 ### urllib3 2.8.0
 
-- Project: https://github.com/urllib3/urllib3/blob/main/CHANGES.rst
+- Project: https://urllib3.readthedocs.io
 - Declared license: MIT
 
 <details>
@@ -269,9 +395,3 @@ SOFTWARE.
 ```
 
 </details>
-
----
-
-## Python Software Foundation License
-
-The bundled CPython interpreter and standard library are distributed under the PSF License Agreement: <https://docs.python.org/3/license.html>

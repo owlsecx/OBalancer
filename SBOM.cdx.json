@@ -69,8 +69,9 @@
         }
       ],
       "scope": "required",
-      "purl": "pkg:pypi/certifi",
-      "description": "CA certificate bundle, unmodified"
+      "purl": "pkg:pypi/certifi@2026.07.22",
+      "description": "CA certificate bundle, unmodified",
+      "version": "2026.07.22"
     },
     {
       "type": "library",
@@ -83,7 +84,8 @@
         }
       ],
       "scope": "required",
-      "purl": "pkg:pypi/charset-normalizer"
+      "purl": "pkg:pypi/charset-normalizer@3.5.2",
+      "version": "3.5.2"
     },
     {
       "type": "library",
@@ -110,7 +112,8 @@
         }
       ],
       "scope": "required",
-      "purl": "pkg:pypi/idna"
+      "purl": "pkg:pypi/idna@3.20",
+      "version": "3.20"
     },
     {
       "type": "library",

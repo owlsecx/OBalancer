@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obalancer"
+version = "1.0"
+description = "Load balancing & infrastructure detector — multi-resolver DNS load-balancer analysis, HTTP load-balancer fingerprinting (header variance, cookies, RTT, ETag), CDN and WAF detection, TLS/cipher/HSTS inspection and GeoIP lookups, with JSON/TXT export and a scorecard"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["load-balancer", "cdn", "waf", "tls", "geoip", "dns", "infrastructure", "recon", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = [
+    "dnspython",
+    "requests",
+    "urllib3",
+]
+
+[project.optional-dependencies]
+tls = ["pyOpenSSL"]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OBalancer = "obalancer.entry_point:main"
+
+[tool.setuptools]
+packages = ["obalancer"]

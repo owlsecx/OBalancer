@@ -1,0 +1,13 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OBalancer
+Comment=OBalancer v1.0 — Detect DNS/HTTP load balancers, CDN, WAF, TLS, and GeoIP for web infrastructure recon.
+Exec=x-terminal-emulator -e bash -c "/usr/bin/OBalancer; echo; read -n1 -s -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OWeb;
+Keywords=OBalancer;CDN;WAF;LoadBalancer;TLS;GeoIP;OwlSec;OWL;
+StartupNotify=true

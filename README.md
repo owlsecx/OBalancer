@@ -1,89 +1,87 @@
-# 🦉 OBalancer
+<h1 align="center">🦉 OBalancer</h1>
+
+<p align="center"><b>Load Balancing & Infrastructure Detector</b><br/>
+DNS LB · HTTP LB · CDN · WAF · TLS · GeoIP</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OWeb-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OWeb-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OBalancer** — Load Balancing & Infrastructure Detector
+<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **AUTHORISED USE ONLY.** Probe only infrastructure you own or are
+> explicitly permitted to assess. OBalancer sends live DNS, HTTP and TLS
+> requests to the target.
 
 ## 📌 Overview
 
-OBalancer is a web-infrastructure reconnaissance tool that detects load balancing, CDN, WAF and TLS characteristics of a target. It analyses multi-resolver DNS answers for round-robin and geographic balancing, inspects HTTP header/cookie/RTT variance for load balancers, and fingerprints 12+ CDN providers. TLS inspection and IP geolocation round out an infrastructure profile that can be exported for reporting.
+OBalancer is an **infrastructure recon console** that fingerprints how a site is
+served. It runs **multi-resolver DNS load-balancer analysis** (round-robin and
+geographic spread), **HTTP load-balancer** detection (header variance, cookies,
+RTT, ETag), **CDN** fingerprinting across a dozen providers, **WAF** probing and
+header detection, **TLS** cipher/certificate/HSTS inspection, and **GeoIP**
+lookups. Results feed a scorecard and can be exported to **JSON / TXT**. It runs
+as an interactive console.
 
----
+## 💭 Why I built this
+
+Working out whether a host sits behind a load balancer, a CDN or a WAF usually
+means juggling `dig` against several resolvers, curl header diffs, `openssl
+s_client`, and a few online lookup sites. I wanted one console that asks the
+target the same questions from every angle — many resolvers, repeated HTTP
+probes, CDN and WAF fingerprints, the TLS stack, and geolocation — then rolls it
+all into a scorecard and a clean JSON/TXT report.
 
 ## ✨ Features
 
-- DNS load-balancing detection via multi-resolver A/AAAA analysis
-- HTTP load-balancer detection from header, cookie, RTT and ETag variance
-- CDN fingerprinting across 12+ providers
-- WAF detection through probing and header heuristics
-- TLS cipher suite, certificate and HSTS inspection
-- IP geolocation and JSON/TXT export with a scorecard view
+- **DNS LB** — multi-resolver A/AAAA analysis, round-robin & geographic detection
+- **HTTP LB** — header variance, cookie, RTT and ETag analysis
+- **CDN** — fingerprints 12+ CDN providers (headers + CNAME patterns)
+- **WAF** — active probes and header-based WAF detection
+- **TLS** — cipher suite, certificate and HSTS inspection
+- **GeoIP** — IP geolocation enrichment
+- **Export** — JSON / TXT reports and an infrastructure scorecard
+- Interactive console TUI with built-in help
 
----
+## 📥 Install
 
-## ⚙️ Requirements
+```bash
+git clone https://github.com/owlsecx/OBalancer.git
+cd OBalancer
+pip install .           # installs the `OBalancer` command + dnspython/requests/urllib3
+pip install '.[tls]'    # optional: richer TLS/certificate details via pyOpenSSL
+# or: python3 -m obalancer
+```
 
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+Requires **dnspython**, **requests** and **urllib3**; **pyOpenSSL** is optional
+(enhanced TLS details).
 
 ## 🚀 Usage
 
 ```bash
-./OBalancer
-./OBalancer --help
+OBalancer              # interactive console
+OBalancer --version
 ```
 
----
+Pick a module from the menu, enter a target host, and review the detection
+output; results can be exported to JSON/TXT or rolled into a scorecard.
+
+## 🗂️ Project layout
+
+A Python package (`obalancer/`): `colours`, `deps`, `identity`, `ui_text`,
+`console`, `config`, `data_tables`, `results`, `io_helpers`, `detector`,
+`actions`, `menu`, `cli` and `entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OBalancer --help   # watch every network call
-firejail --net=none ./OBalancer --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).

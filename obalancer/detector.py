@@ -18,6 +18,10 @@ from .config import cfg
 from .console import log_detect, log_dim, log_err, log_find, log_info, log_ok, log_sec, log_warn, prompt
 from .data_tables import CDN_SIGNATURES, CNAME_CDN_PATTERNS, DNS_SERVERS, WAF_BLOCK_CODES, WAF_BLOCK_KEYWORDS, WAF_PROBES, WAF_SIGNATURES
 from .deps import DNS_OK, OSSL_OK, REQ_OK, ossl, requests
+
+if DNS_OK:
+    import dns.resolver
+    import dns.exception
 from .identity import VERSION
 from .io_helpers import _ask_save
 from .results import _empty_results

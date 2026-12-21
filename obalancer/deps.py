@@ -20,6 +20,7 @@ try:
     REQ_OK = True
 except ImportError:
     REQ_OK = False
+    requests = None
 
 try:
     import OpenSSL.crypto as ossl  # optional; may fail on ABI mismatch
@@ -34,3 +35,5 @@ try:
     _TK_OK = True
 except ImportError:
     _TK_OK = False
+    _tk = None
+    _fldlg = None

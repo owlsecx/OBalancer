@@ -8,7 +8,7 @@ version = "1.0"
 description = "Load balancing & infrastructure detector — multi-resolver DNS load-balancer analysis, HTTP load-balancer fingerprinting (header variance, cookies, RTT, ETag), CDN and WAF detection, TLS/cipher/HSTS inspection and GeoIP lookups, with JSON/TXT export and a scorecard"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["load-balancer", "cdn", "waf", "tls", "geoip", "dns", "infrastructure", "recon", "owlsec"]
 classifiers = [
